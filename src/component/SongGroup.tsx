@@ -66,7 +66,7 @@ function SongGroup ({ title, songList, scrollBody }: Props) {
           )}
         />
       </Box>
-      <Collapse in={open} timeout="auto" unmountOnExit>
+      <Collapse in={open} timeout={{ enter: 200, exit: 100 }} unmountOnExit>
         <SongList songList={songList} scrollBody={scrollBody} />
       </Collapse>
     </Box>
