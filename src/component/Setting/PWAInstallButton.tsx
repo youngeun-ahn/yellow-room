@@ -1,54 +1,41 @@
 import { logInstallApp } from '@core/analytics'
+import { installPWA, useInstallMethod } from '@core/pwaInstall'
 import { Button } from '@mui/material'
-import { useEffect, useState } from 'react'
-import { usePWAInstall } from 'react-use-pwa-install'
-
-type TimerID = ReturnType<typeof setTimeout> | null
+import { useState } from 'react'
+import PWAInstallGuideModal from './PWAInstallGuideModal'
 
 function PWAInstallButton () {
-  const install = usePWAInstall()
-  const isInstallReady = install !== null
-  const [isPWAEnabled, setPWAEnabled] = useState(isInstallReady)
-  const [timer, setTimer] = useState<TimerID>(null)
+  const installMethod = useInstallMethod()
+  const [isGuideOpen, setGuideOpen] = useState(false)
 
-  // 10초 대기 후 disable 처리
-  useEffect(() => {
-    if (isPWAEnabled || isInstallReady || timer) return
-    const timeout = setTimeout(() => {
-      setPWAEnabled(false)
-      setTimer(null)
-    }, 10000)
-    setTimer(timeout)
-  }, [])
+  if (!installMethod) return <></>
 
-  // 언제든지 install 함수가 주어지면 enable 처리
-  useEffect(() => {
-    if (!isInstallReady) return
-    if (timer) {
-      clearTimeout(timer)
-      setTimer(null)
+  const onClickInstall = async () => {
+    if (installMethod === 'IOS_GUIDE') {
+      setGuideOpen(true)
+      return
     }
-    setPWAEnabled(true)
-  }, [isInstallReady])
 
-  const isLoading = Boolean(timer)
-  if (!isLoading && !isPWAEnabled) return <></>
+    const isAccepted = await installPWA()
+    if (isAccepted) {
+      logInstallApp('PWA', 'Button')
+    }
+  }
 
   return (
-    <Button
-      disableElevation
-      loading={isLoading}
-      loadingPosition="start"
-      startIcon={<></>}
-      variant="contained" size="large"
-      onClick={() => {
-        install?.()?.then(() => {
-          logInstallApp('PWA', 'Button')
-        })
-      }}
-    >
-      모바일 App 설치 (PWA)
-    </Button>
+    <>
+      <Button
+        disableElevation
+        variant="contained" size="large"
+        onClick={onClickInstall}
+      >
+        모바일 App 설치 (PWA)
+      </Button>
+      <PWAInstallGuideModal
+        open={isGuideOpen}
+        onClose={() => setGuideOpen(false)}
+      />
+    </>
   )
 }
 

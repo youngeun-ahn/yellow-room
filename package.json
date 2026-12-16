@@ -34,7 +34,6 @@
     "react-hook-form": "^7.93.0",
     "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.7",
-    "react-use-pwa-install": "^1.0.3",
     "react-youtube": "^10.1.0",
     "redux-persist": "^6.0.0",
     "sha1": "^1.1.1",

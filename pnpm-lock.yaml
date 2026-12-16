@@ -101,9 +101,6 @@ importers:
       react-router-dom:
         specifier: ^7.18.7
         version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-use-pwa-install:
-        specifier: ^1.0.3
-        version: 1.0.3(react@19.3.1)
       react-youtube:
         specifier: ^10.1.0
         version: 10.1.0(react@19.3.1)
@@ -3541,9 +3538,6 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  pwa-install-handler@2.6.5:
-    resolution: {integrity: sha512-Y6ZS5+NofSM0KOFFzcIIxJat7+wl2MCanGrUM8rWufRxHeQj41d4px9jaozk20wLzIv/64eBUTGaQL6XVvvLRw==}
-
   qified@0.10.1:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
     engines: {node: '>=20'}
@@ -3618,11 +3612,6 @@ packages:
     peerDependencies:
       react: '>=16.6.0'
       react-dom: '>=16.6.0'
-
-  react-use-pwa-install@1.0.3:
-    resolution: {integrity: sha512-poF5teATOCblAchP61+Hx/FIQJtSkjGFcZsJjiyXmG9SfmJWkj8M890lXKlu6QPg/bmG6GE3d+KP3aEO9ehgDw==}
-    peerDependencies:
-      react: 18 || 19
 
   react-youtube@10.1.0:
     resolution: {integrity: sha512-ZfGtcVpk0SSZtWCSTYOQKhfx5/1cfyEW1JN/mugGNfAxT3rmVJeMbGpA9+e78yG21ls5nc/5uZJETE3cm3knBg==}
@@ -7813,8 +7802,6 @@ snapshots:
 
   punycode@2.3.1: {}
 
-  pwa-install-handler@2.6.5: {}
-
   qified@0.10.1:
     dependencies:
       hookified: 2.2.0
@@ -7878,11 +7865,6 @@ snapshots:
       prop-types: 15.8.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-
-  react-use-pwa-install@1.0.3(react@19.3.1):
-    dependencies:
-      pwa-install-handler: 2.6.5
-      react: 19.3.1
 
   react-youtube@10.1.0(react@19.3.1):
     dependencies:

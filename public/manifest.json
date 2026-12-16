@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "노란 방",
   "lang": "ko",
   "short_name": "노란 방",
@@ -10,13 +11,31 @@
     },
     {
       "src": "logo-maskable.png",
-      "sizes": "512x512 384x384",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
     },
     {
       "src": "logo.png",
-      "sizes": "any",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/2_screenshot_room.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "노래 목록"
+    },
+    {
+      "src": "screenshots/1_screenshot_lobby.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "방 입장"
     }
   ],
   "start_url": "/",
