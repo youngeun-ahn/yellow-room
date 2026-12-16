@@ -1,3 +1,6 @@
 allowBuilds:
   '@firebase/util': false
   protobufjs: false
+# workbox-build가 취약점이 수정된 glob을 쓰기 시작하면 제거한다.
+overrides:
+  workbox-build>glob: ^14.0.6
