@@ -1,13 +1,9 @@
 import {
   collection, query, doc, where, orderBy, QueryConstraint,
+  getDoc, getDocs, setDoc, deleteDoc, runTransaction,
+  DocumentReference, Query,
 } from 'firebase/firestore'
-import {
-  useFirestoreQueryData,
-  useFirestoreDocumentMutation,
-  useFirestoreDocumentData,
-  useFirestoreDocumentDeletion,
-  useFirestoreTransaction,
-} from '@react-query-firebase/firestore'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { nanoid } from 'nanoid'
 import { useDeepCompareMemo } from 'use-deep-compare'
 import { groupBy } from 'lodash-es'
@@ -38,11 +34,29 @@ const getSongDocRef = (roomId: string, songId: string) => (
     .withConverter(songConverter)
 )
 
+const fetchDocument = async <T>(ref: DocumentReference<T>) => {
+  const snapshot = await getDoc(ref)
+  return snapshot.data() ?? null
+}
+const fetchDocumentList = async <T>(ref: Query<T>) => {
+  const snapshot = await getDocs(ref)
+  return snapshot.docs.map(_ => _.data())
+}
+
+/** Song 목록 갱신 */
+const useRefreshSongList = (roomId: string) => {
+  const queryClient = useQueryClient()
+  return () => {
+    queryClient.invalidateQueries({ queryKey: [ROOT, roomId, SONG_LIST] })
+  }
+}
+
 /** Room 생성 */
 export const useCreateRoom = () => {
   const roomId = nanoid(5)
-  const roomDocRef = getRoomDocRef(roomId)
-  const { mutate, ...result } = useFirestoreDocumentMutation(roomDocRef)
+  const { mutate, ...result } = useMutation({
+    mutationFn: (room: Room) => setDoc(getRoomDocRef(room.id), room),
+  })
 
   return {
     ...result,
@@ -69,7 +83,10 @@ export const useFindRoom = (roomName = '', roomPwd = '') => {
   const {
     data: roomList = [],
     ...result
-  } = useFirestoreQueryData([ROOT, roomName, roomPwd], roomCollectionQuery)
+  } = useQuery({
+    queryKey: [ROOT, roomName, roomPwd],
+    queryFn: () => fetchDocumentList(roomCollectionQuery),
+  })
 
   return {
     room: roomList[0],
@@ -83,7 +100,10 @@ export const useRoom = (roomId: string) => {
   const {
     data: room,
     ...result
-  } = useFirestoreDocumentData([ROOT, roomId], roomDocRef)
+  } = useQuery({
+    queryKey: [ROOT, roomId],
+    queryFn: () => fetchDocument(roomDocRef),
+  })
   return { room, ...result }
 }
 
@@ -137,14 +157,13 @@ export const useSongList = (roomId: string) => {
     data: songList = [],
     dataUpdatedAt,
     ...result
-  } = useFirestoreQueryData(
-    [ROOT, roomId, SONG_LIST, optionGroupBy, optionOrderBy, hideBlacklist],
-    ref,
-    { subscribe: false },
-    { enabled: Boolean(roomId) },
-  )
+  } = useQuery({
+    queryKey: [ROOT, roomId, SONG_LIST, optionGroupBy, optionOrderBy, hideBlacklist],
+    queryFn: () => fetchDocumentList(ref),
+    enabled: Boolean(roomId),
+  })
 
-  return useMemo(() => {
+  const searchers = useMemo(() => {
     const search = (keyword = '') => {
       if (!keyword) return songList
       return songList.filter(song => (
@@ -163,24 +182,28 @@ export const useSongList = (roomId: string) => {
       groupByWithFilter (keyword?: string) {
         return groupBy(search(keyword), groupField)
       },
-      songList,
-      dataUpdatedAt,
-      ...result,
     }
   }, [dataUpdatedAt, groupField])
+
+  return {
+    ...searchers,
+    songList,
+    dataUpdatedAt,
+    ...result,
+  }
 }
 
 /** Song 편집(및 신규 등록) */
 export const useEditSong = (roomId: string, songId?: string) => {
   const songDocId = songId ?? nanoid(5)
-  const songDocRef = getSongDocRef(roomId, songDocId)
+  const refreshSongList = useRefreshSongList(roomId)
 
-  const {
-    refetch: refetchSongList,
-  } = useSongList(roomId)
-  const { mutate, ...result } = useFirestoreDocumentMutation(songDocRef, { merge: true }, {
+  const { mutate, ...result } = useMutation({
+    mutationFn: (song: Song) => (
+      setDoc(getSongDocRef(roomId, song.id), song, { merge: true })
+    ),
     onSuccess () {
-      refetchSongList()
+      refreshSongList()
     },
   })
 
@@ -198,12 +221,12 @@ export const useDeleteSong = (roomId: string, songId = EMPTY_SONG_ID) => {
   // NOTE: 신규 생성시에도 hook 규칙 때문에 호출되어야 해서 songId가 없을 수 있는데
   // 이 경우, firestore 문서를 가져올때 문제가 발생하여 더미 문서 ID로 처리.
   const songDocRef = getSongDocRef(roomId, songId)
-  const {
-    refetch: refetchSongList,
-  } = useSongList(roomId)
-  const { mutate, ...result } = useFirestoreDocumentDeletion(songDocRef, {
+  const refreshSongList = useRefreshSongList(roomId)
+
+  const { mutate, ...result } = useMutation({
+    mutationFn: () => deleteDoc(songDocRef),
     onSuccess () {
-      refetchSongList()
+      refreshSongList()
     },
   })
 
@@ -224,12 +247,14 @@ export const useDeleteRoom = (roomId: string = EMPTY_ROOM_ID) => {
   const {
     mutate: deleteRoom,
     ...result
-  } = useFirestoreTransaction(firestore, async tsx => {
-    songList.forEach(song => {
-      const songRef = getSongDocRef(roomId, song.id)
-      tsx.delete(songRef)
-    })
-    tsx.delete(roomDocRef)
+  } = useMutation({
+    mutationFn: () => runTransaction(firestore, async tsx => {
+      songList.forEach(song => {
+        const songRef = getSongDocRef(roomId, song.id)
+        tsx.delete(songRef)
+      })
+      tsx.delete(roomDocRef)
+    }),
   })
 
   return {

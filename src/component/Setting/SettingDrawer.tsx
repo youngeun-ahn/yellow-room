@@ -24,7 +24,7 @@ function SettingDrawer ({ open, toggle }: Props) {
         />
       </IconButton>
       <Drawer
-        PaperProps={{ className: 'max-w-[80%]' }}
+        slotProps={{ paper: { className: 'max-w-[80%]' } }}
         anchor="left"
         open={open}
         onClose={() => toggle(false)}

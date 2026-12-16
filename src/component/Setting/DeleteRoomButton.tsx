@@ -41,7 +41,7 @@ function DeleteRoomButton () {
           <Button
             variant="contained" size="large"
             color="error"
-            className="!shadow-sm"
+            className="!shadow-xs"
             onClick={popupState.open}
           >
             방 청소하기

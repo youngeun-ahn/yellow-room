@@ -6,7 +6,7 @@ function SendCoffeeButton () {
     <Button
       LinkComponent={Link}
       variant="contained" size="large"
-      className="!bg-amber-900 !shadow-sm"
+      className="!bg-amber-900 !shadow-xs"
       href={LINK}
       target="_blank"
     >

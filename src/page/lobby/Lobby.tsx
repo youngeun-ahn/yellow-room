@@ -1,5 +1,4 @@
-import { Box } from '@mui/material'
-import { LoadingButton } from '@mui/lab'
+import { Box, Button } from '@mui/material'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { useCreateRoom, useFindRoom, useRoom } from '@core/query'
@@ -37,7 +36,7 @@ function Lobby () {
   )
 
   const {
-    isLoading: isLoadingNewRoom,
+    isPending: isLoadingNewRoom,
   } = useCreateRoom()
 
   // NOTE: Form 업데이트 후 요청 직전 렌더링 사이클에 onClickEnter가 호출되는 경우
@@ -106,7 +105,7 @@ function Lobby () {
         <RoomNameField form={form} />
         <RoomPasswordField form={form} onEnter={onClickEnter} />
       </Box>
-      <LoadingButton
+      <Button
         fullWidth
         loading={isLoadingNewRoom}
         variant="contained"
@@ -115,7 +114,7 @@ function Lobby () {
         onClick={onClickEnter}
       >
         노란 방 입장하기
-      </LoadingButton>
+      </Button>
       <NewRoomDialog
         form={form}
         open={isNewRoomConfirmOpened}

@@ -31,19 +31,21 @@ function RoomPasswordField ({ form, onEnter }: Props) {
       fullWidth
       label="방 열쇠 (선택사항)"
       type={isKeyVisible ? 'text' : 'password'}
-      InputProps={{
-        endAdornment: (
-          <IconButton
-            size="small"
-            onClick={() => setKeyVisibility(!isKeyVisible)}
-          >
-            <SvgIcon
-              component={isKeyVisible ? Visibility : VisibilityOff}
-              fontSize="small"
-            />
-          </IconButton>
-        ),
-        inputProps: {
+      slotProps={{
+        input: {
+          endAdornment: (
+            <IconButton
+              size="small"
+              onClick={() => setKeyVisibility(!isKeyVisible)}
+            >
+              <SvgIcon
+                component={isKeyVisible ? Visibility : VisibilityOff}
+                fontSize="small"
+              />
+            </IconButton>
+          ),
+        },
+        htmlInput: {
           maxLength: 24,
         },
       }}
@@ -63,7 +65,7 @@ function RoomPasswordField ({ form, onEnter }: Props) {
         <Box
           component="span"
           className="f-col-2 h-[4rem]"
-          visibility={dirtyFields.roomPwd ? 'visible' : 'hidden'}
+          sx={{ visibility: dirtyFields.roomPwd ? 'visible' : 'hidden' }}
         >
           {errors.roomPwd && (
             <HelperTextItem>

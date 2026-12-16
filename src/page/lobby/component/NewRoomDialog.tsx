@@ -1,7 +1,6 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import { useCreateRoom } from '@core/query'
-import { LoadingButton } from '@mui/lab'
 import { logCreateRoom } from '@core/analytics'
 import { RoomFormProps } from '..'
 
@@ -19,7 +18,7 @@ function NewRoomDialog ({ form, open, onClose }: Props) {
   const {
     createRoom,
     roomId: newRoomId,
-    isLoading: isLoadingNewRoom,
+    isPending: isLoadingNewRoom,
   } = useCreateRoom()
 
   const onCreateRoom = () => {
@@ -48,14 +47,14 @@ function NewRoomDialog ({ form, open, onClose }: Props) {
         >
           취소
         </Button>
-        <LoadingButton
+        <Button
           variant="contained"
           size="large"
           loading={isLoadingNewRoom}
           onClick={onCreateRoom}
         >
           방 만들기
-        </LoadingButton>
+        </Button>
       </DialogActions>
     </Dialog>
   )

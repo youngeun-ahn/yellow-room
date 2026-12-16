@@ -1,6 +1,7 @@
 import { Controller } from 'react-hook-form'
-import { Autocomplete, Box, IconButton, MenuItem, TextField } from '@mui/material'
+import { Autocomplete, Box, IconButton, TextField } from '@mui/material'
 import { Close, Info } from '@mui/icons-material'
+import classNames from 'classnames'
 import { useLocalStorage } from 'usehooks-ts'
 import { RoomFormProps } from '..'
 
@@ -26,21 +27,24 @@ function RoomNameField ({ form }: RoomFormProps) {
           autoSelect
           options={myRoomList}
           onChange={(_, nextRoomName) => field.onChange(nextRoomName ?? '')}
-          renderInput={params => (
+          renderInput={({ slotProps, ...params }) => (
             <TextField
               error={Boolean(fieldState.error)}
               required
               label="방 이름"
               {...params}
-              inputProps={{
-                ...params.inputProps,
-                maxLength: 24,
+              slotProps={{
+                ...slotProps,
+                htmlInput: {
+                  ...slotProps.htmlInput,
+                  maxLength: 24,
+                },
               }}
               helperText={(
                 <Box
                   component="span"
                   className="!f-row-2"
-                  visibility={fieldState.error ? 'visible' : 'hidden'}
+                  sx={{ visibility: fieldState.error ? 'visible' : 'hidden' }}
                 >
                   <Info className="!text-xs" />
                   <span className="!text-xs">
@@ -50,10 +54,12 @@ function RoomNameField ({ form }: RoomFormProps) {
               )}
             />
           )}
-          renderOption={(params, option) => (
-            <MenuItem
+          renderOption={({ key, className, ...params }, option) => (
+            <Box
+              component="li"
+              key={key}
+              className={classNames(className, '!f-row')}
               {...params}
-              className="!f-row"
             >
               <Box>{option}</Box>
               <IconButton
@@ -68,7 +74,7 @@ function RoomNameField ({ form }: RoomFormProps) {
                   className="opacity-30 hover:opacity-100"
                 />
               </IconButton>
-            </MenuItem>
+            </Box>
           )}
         />
       )}

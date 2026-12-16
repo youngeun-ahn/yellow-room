@@ -1,5 +1,5 @@
 import { logInstallApp } from '@core/analytics'
-import { LoadingButton } from '@mui/lab'
+import { Button } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { usePWAInstall } from 'react-use-pwa-install'
 
@@ -35,7 +35,7 @@ function PWAInstallButton () {
   if (!isLoading && !isPWAEnabled) return <></>
 
   return (
-    <LoadingButton
+    <Button
       disableElevation
       loading={isLoading}
       loadingPosition="start"
@@ -48,7 +48,7 @@ function PWAInstallButton () {
       }}
     >
       모바일 App 설치 (PWA)
-    </LoadingButton>
+    </Button>
   )
 }
 

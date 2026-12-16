@@ -136,7 +136,7 @@ function SongCard ({ song, mock, className, ...cardProps }: Props) {
               {isVisible.youtube && (
                 <SongPlayButton
                   youtube={song.youtube}
-                  height="3.2rem"
+                  sx={{ height: '3.2rem' }}
                 />
               )}
             </Box>

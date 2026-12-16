@@ -17,7 +17,7 @@ function CopyRoomLinkButton () {
     >
       <Button
         variant="contained" size="large"
-        className="!bg-yellow-400 !text-black !shadow-sm"
+        className="!bg-yellow-400 !text-black !shadow-xs"
       >
         이 방의 링크 복사
         {copiedLink && (

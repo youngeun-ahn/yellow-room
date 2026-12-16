@@ -3,7 +3,7 @@ import { Box, Link, Typography } from '@mui/material'
 function HelpPage () {
   return (
     <Box className="f-col-12 w-full max-w-xl px-16 py-24">
-      <Typography fontFamily="Roboto" fontSize="2.8rem">
+      <Typography sx={{ fontFamily: 'Roboto', fontSize: '2.8rem' }}>
         노란 방
       </Typography>
       <Box>

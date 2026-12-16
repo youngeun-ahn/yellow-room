@@ -7,7 +7,7 @@ function ExitRoomButton () {
   return (
     <Button
       variant="contained" size="large"
-      className="!bg-green-500 !shadow-sm"
+      className="!bg-green-500 !shadow-xs"
       onClick={() => {
         logExitRoom()
         navigate('/', { state: { exit: true }, replace: true })

@@ -52,14 +52,16 @@ function SongForm ({ songForm }: Props) {
     setValue('key', nextSongKey)
   }
 
-  const textAreaProps: TextFieldProps<'outlined'> = {
+  const textAreaProps: TextFieldProps = {
     variant: 'outlined',
     fullWidth: true,
     multiline: true,
     rows: 4,
-    inputProps: {
-      maxLength: 10240,
-      className: '!resize-y',
+    slotProps: {
+      htmlInput: {
+        maxLength: 10240,
+        className: '!resize-y',
+      },
     },
     disabled: isReadonly,
   }
@@ -110,14 +112,16 @@ function SongForm ({ songForm }: Props) {
             className="w-[4rem]"
             {...register('key')}
             onKeyDown={onNextFocus('key', 'title')}
-            InputProps={{
-              endAdornment: (
-                <GenderToggleButton
-                  gender={watch('gender')}
-                  onChange={gender => setValue('gender', gender)}
-                  disabled={isReadonly}
-                />
-              ),
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <GenderToggleButton
+                    gender={watch('gender')}
+                    onChange={gender => setValue('gender', gender)}
+                    disabled={isReadonly}
+                  />
+                ),
+              },
             }}
             disabled={isReadonly}
           />
@@ -136,7 +140,7 @@ function SongForm ({ songForm }: Props) {
       <TextField
         label="노래 제목"
         fullWidth required
-        inputProps={{ maxLength: 64 }}
+        slotProps={{ htmlInput: { maxLength: 64 } }}
         {...register('title', {
           required: '노래 제목은 반드시 입력해야 합니다.',
         })}
@@ -157,15 +161,15 @@ function SongForm ({ songForm }: Props) {
             value={field.value}
             onChange={(_, nextSinger) => setValue('singer', nextSinger ?? '')}
             onKeyDown={onNextFocus('singer', 'group')}
-            renderInput={({ InputProps, inputProps, ...params }) => (
+            renderInput={({ slotProps, ...params }) => (
               <TextField
                 name="singer"
                 {...params}
                 label="가수"
-                InputProps={{
-                  ...InputProps,
-                  inputProps: {
-                    ...inputProps,
+                slotProps={{
+                  ...slotProps,
+                  htmlInput: {
+                    ...slotProps.htmlInput,
                     maxLength: 64,
                   },
                 }}
@@ -189,14 +193,14 @@ function SongForm ({ songForm }: Props) {
             value={field.value}
             onChange={(_, nextGroup) => setValue('group', nextGroup ?? '')}
             onKeyDown={onNextFocus('group', 'tagList')}
-            renderInput={({ InputProps, inputProps, ...params }) => (
+            renderInput={({ slotProps, ...params }) => (
               <TextField
                 {...params}
                 label="그룹"
-                InputProps={{
-                  ...InputProps,
-                  inputProps: {
-                    ...inputProps,
+                slotProps={{
+                  ...slotProps,
+                  htmlInput: {
+                    ...slotProps.htmlInput,
                     maxLength: 64,
                   },
                 }}

@@ -4,7 +4,7 @@ import { AppBar, IconButton, Toolbar, Typography } from '@mui/material'
 import CopyToClipboard from 'react-copy-to-clipboard'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
-import SettingDrawer from './Setting/SettingDrawer'
+import SettingDrawer from '../../../component/Setting/SettingDrawer'
 
 interface Props {
   roomId?: string
@@ -26,7 +26,7 @@ function RoomHeader ({ roomId = '', roomName = '' }: Props) {
   }
 
   const [copied, setCopied] = useState(false)
-  const onCopy = (text?: string, result?: boolean) => {
+  const onCopy = (_?: string, result?: boolean) => {
     setCopied(Boolean(result))
 
     if (!result) return
@@ -39,7 +39,7 @@ function RoomHeader ({ roomId = '', roomName = '' }: Props) {
         <SettingDrawer open={isSettingOpened} toggle={toggle} />
         <Typography
           variant="h6"
-          display={roomName ? 'flex' : 'none'}
+          sx={{ display: roomName ? 'flex' : 'none' }}
           className="gap-4 items-center"
         >
           {roomName}

@@ -1,5 +1,4 @@
 const plugin = require('tailwindcss/plugin')
-const twTextShadow = require('tailwindcss-textshadow')
 const twScrollbar = require('tailwind-scrollbar')
 
 const flexUtil = plugin(({ addUtilities, matchUtilities, theme }) => {
@@ -53,9 +52,10 @@ const flexUtil = plugin(({ addUtilities, matchUtilities, theme }) => {
     }, {}),
   )
 
+  const { DEFAULT: _, ...spacing } = theme('spacing')
   matchUtilities(
     flex,
-    { values: theme('spacing') },
+    { values: spacing },
   )
 })
 
@@ -77,6 +77,5 @@ module.exports = {
   plugins: [
     twScrollbar({ nocompatible: true }),
     flexUtil,
-    twTextShadow,
   ],
 }

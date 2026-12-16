@@ -1,6 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+
+/* Tailwind 4에서 바뀐 기본 색상 대신 기존 색상을 유지한다. */
+@theme {
+  --color-yellow-50: #fefce8;
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-gray-400: #9ca3af;
+  --color-red-600: #dc2626;
+  --color-blue-50: #eff6ff;
+  --color-blue-500: #3b82f6;
+  --color-green-500: #22c55e;
+  --color-amber-900: #78350f;
+
+  --text-shadow-sm: 1px 1px 3px rgb(36 37 47 / 25%);
+}
 
 @layer base {
   div {

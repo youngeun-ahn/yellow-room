@@ -34,7 +34,7 @@ function CardViewSettingModal () {
         size="large"
         className="
           h-[8rem]
-          !bg-blue-50 !shadow-sm !text-lg
+          !bg-blue-50 !shadow-xs !text-lg
           !border-dashed !border-[1px] !border-gray-400
         "
         onClick={() => setOpen(true)}
@@ -44,7 +44,7 @@ function CardViewSettingModal () {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        PaperProps={{ className: '!mx-4 w-full sm:w-auto' }}
+        slotProps={{ paper: { className: '!mx-4 w-full sm:w-auto' } }}
       >
         <DialogContent className="!py-16 !px-8 !bg-yellow-300">
           {/* Preview */}

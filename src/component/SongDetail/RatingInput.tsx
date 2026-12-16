@@ -4,7 +4,7 @@ import { forwardRef, Ref } from 'react'
 
 function RatingInput (
   { value, onChange, ...props }: RatingProps,
-  ref: Ref<unknown>,
+  ref: Ref<HTMLSpanElement>,
 ) {
   const onTouchMove: RatingProps['onTouchMove'] = useEventCallback(e => {
     const left = e.currentTarget.clientLeft

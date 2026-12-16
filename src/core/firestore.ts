@@ -3,7 +3,7 @@ import { getAnalytics } from 'firebase/analytics'
 import { getFirestore, QueryDocumentSnapshot, SnapshotOptions } from 'firebase/firestore'
 
 const firebaseConfig: FirebaseOptions = {
-  apiKey: process.env.REACT_APP_FB_API_KEY,
+  apiKey: import.meta.env.REACT_APP_FB_API_KEY,
   authDomain: 'frebern-yellow-room.firebaseapp.com',
   projectId: 'frebern-yellow-room',
   storageBucket: 'frebern-yellow-room.appspot.com',

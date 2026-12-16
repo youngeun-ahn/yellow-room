@@ -23,7 +23,7 @@ function SongTextPreviewModal ({ label, title, content }: Props) {
         <Dialog
           open={open}
           onClose={() => setOpen(false)}
-          PaperProps={{ className: '!max-h-[32rem] w-full' }}
+          slotProps={{ paper: { className: '!max-h-[32rem] w-full' } }}
         >
           <DialogTitle className="!font-bold">
             {title}

@@ -1,5 +1,4 @@
 /// <reference lib="webworker" />
-/* eslint-disable no-restricted-globals */
 
 // This service worker can be customized!
 // See https://developers.google.com/web/tools/workbox/modules
@@ -22,7 +21,7 @@ clientsClaim()
 // Their URLs are injected into the manifest variable below.
 // This variable must be present somewhere in your service worker file,
 // even if you decide not to use precaching. See https://cra.link/PWA
-// eslint-disable-next-line
+
 precacheAndRoute(self.__WB_MANIFEST)
 
 // Set up App Shell-style routing, so that all navigation requests
@@ -31,7 +30,7 @@ precacheAndRoute(self.__WB_MANIFEST)
 const fileExtensionRegexp = /\/[^/?]+\\.[^/]+$/
 registerRoute(
   // Return false to exempt requests from being fulfilled by index.html.
-  ({ request, url }: { request: Request; url: URL }) => {
+  ({ request, url }: { request: Request, url: URL }) => {
     // If this isn't a navigation, skip.
     if (request.mode !== 'navigate') {
       return false
@@ -51,7 +50,7 @@ registerRoute(
     // Return true to signal that we want to use the handler.
     return true
   },
-  createHandlerBoundToURL(`${process.env.PUBLIC_URL}/index.html`),
+  createHandlerBoundToURL(`${import.meta.env.BASE_URL}index.html`),
 )
 
 // An example runtime caching route for requests that aren't handled by the

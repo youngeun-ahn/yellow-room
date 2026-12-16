@@ -45,11 +45,11 @@ function SongDetail ({ onClose }: Props) {
   const { id: roomId = '' } = useParams()
   const {
     editSong,
-    isLoading: isSaving,
+    isPending: isSaving,
   } = useEditSong(roomId, song?.id)
   const {
     deleteSong,
-    isLoading: isDeleting,
+    isPending: isDeleting,
   } = useDeleteSong(roomId, song?.id)
   const isLoading = isSaving || isDeleting
 

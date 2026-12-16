@@ -50,7 +50,7 @@ function EmbedYouTube ({ youtube, onChange, readOnly }: Props) {
                   open={popupState.isOpen}
                   className="!z-[10000]"
                 >
-                  <DialogTitle fontWeight="bold">
+                  <DialogTitle sx={{ fontWeight: 'bold' }}>
                     YouTube 링크
                   </DialogTitle>
                   <DialogContent>

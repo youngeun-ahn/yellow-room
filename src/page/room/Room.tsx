@@ -4,7 +4,7 @@ import { Box, Fab, Skeleton, TextField } from '@mui/material'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import SongGroup from '@component/SongGroup'
-import RoomHeader from '@component/RoomHeader'
+import RoomHeader from '@page/room/component/RoomHeader'
 import SongDetailProvider, { useSongDetailContext } from '@component/SongDetail/context'
 import SongDetailDrawer from '@component/SongDetail/SongDetail'
 import useLocalStorage from 'use-local-storage'
@@ -98,20 +98,20 @@ function Room () {
       >
         <Add fontSize="large" />
       </Fab>
-      <Box className="f-col-8 w-full h-full pt-[4.2rem] sm:pt-[5.4rem]">
+      <Box className="f-col-8 size-full pt-[4.2rem] sm:pt-[5.4rem]">
         {/* Search */}
         <TextField
           label="제목, 가수, 작품명, 태그로 검색"
           inputMode="search"
           fullWidth
           onChange={e => setKeywordDebounced(e.target.value)}
-          InputProps={{
-            endAdornment: <Search color="action" />,
+          slotProps={{
+            input: {
+              endAdornment: <Search color="action" />,
+            },
           }}
         />
-        <Box
-          className="font-bold text-xs text-right"
-        >
+        <Box className="font-bold text-xs text-right">
           {keyword.trim() ? (
             `전체 ${songList.length}곡 중 ${cntSearched}곡 검색됨`
           ) : (
@@ -140,9 +140,7 @@ function Room () {
         )}
         {/* No Search Result */}
         {isSuccess && !hasSong && (
-          <Box>
-            검색된 노래가 없습니다. ㅠㅠ
-          </Box>
+          <Box>검색된 노래가 없습니다.</Box>
         )}
         {/* Loading */}
         {isLoading && (
@@ -154,9 +152,7 @@ function Room () {
         )}
         {/* Error */}
         {isError && (
-          <Box>
-            일시적인 오류가 발생했습니다. ㅠㅠ
-          </Box>
+          <Box>일시적인 오류가 발생했습니다.</Box>
         )}
       </Box>
     </>
