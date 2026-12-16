@@ -7,8 +7,9 @@ import SongCard from './SongCard/SongCard'
 
 interface SongListProps {
   songList: Song[]
+  scrollBody: HTMLElement | null
 }
-function SongList ({ songList }: SongListProps) {
+function SongList ({ songList, scrollBody }: SongListProps) {
   const { setting } = useSettingSlice()
   const isRandomOrder = setting.orderBy === 'RANDOM'
 
@@ -26,6 +27,7 @@ function SongList ({ songList }: SongListProps) {
       {songList.map((song, idx) => (
         <SongCard
           key={song.id} song={song}
+          scrollBody={scrollBody}
           sx={{ order: orders[idx] }}
         />
       ))}
@@ -33,15 +35,14 @@ function SongList ({ songList }: SongListProps) {
   )
 }
 
-interface Props {
+interface Props extends SongListProps {
   title: string
-  songList: Song[]
 }
-function SongGroup ({ title, songList }: Props) {
+function SongGroup ({ title, songList, scrollBody }: Props) {
   const [open, setOpen] = useState(true)
 
   if (title === 'undefined') {
-    return <SongList songList={songList} />
+    return <SongList songList={songList} scrollBody={scrollBody} />
   }
 
   return (
@@ -66,7 +67,7 @@ function SongGroup ({ title, songList }: Props) {
         />
       </Box>
       <Collapse in={open} timeout="auto" unmountOnExit>
-        <SongList songList={songList} />
+        <SongList songList={songList} scrollBody={scrollBody} />
       </Collapse>
     </Box>
   )

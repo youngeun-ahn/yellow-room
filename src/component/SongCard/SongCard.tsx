@@ -2,8 +2,8 @@ import { useSettingSlice } from '@core/store/settingSlice'
 import { EditOutlined } from '@mui/icons-material'
 import { Box, Card, CardContent, CardProps, IconButton, Rating, Typography } from '@mui/material'
 import classNames from 'classnames'
-import { useEffect, useRef, useState } from 'react'
 import { useDeepCompareMemo } from 'use-deep-compare'
+import { useIntersectionObserver } from 'usehooks-ts'
 import { useSongDetailContext } from '../SongDetail/context'
 import GenderToggleButton from '../SongDetail/GenderToggleButton'
 import SongPlayButton from './SongPlayButton'
@@ -12,8 +12,9 @@ import SongTextPreviewModal from './SongTextPreviewModal'
 interface Props extends CardProps {
   song: Song
   mock?: boolean
+  scrollBody?: HTMLElement | null
 }
-function SongCard ({ song, mock, className, ...cardProps }: Props) {
+function SongCard ({ song, mock, scrollBody, className, ...cardProps }: Props) {
   const { openSongDetail } = useSongDetailContext()
   const { isCardViewVisible } = useSettingSlice()
 
@@ -29,21 +30,10 @@ function SongCard ({ song, mock, className, ...cardProps }: Props) {
   }), [isCardViewVisible, song])
 
   /* 일정 스크롤 영역 바깥의 카드는 세부 컨텐츠 렌더링 X */
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [scrollY, setScrollY] = useState<number>(Infinity)
-  const isInRenderArea = scrollY > -640 && scrollY < 2560
-
-  useEffect(() => {
-    if (!cardRef.current) return undefined
-    const updateScrollY = () => {
-      if (!cardRef.current) return
-      const { y } = cardRef.current.getBoundingClientRect()
-      setScrollY(y ?? Infinity)
-    }
-    updateScrollY()
-    window.addEventListener('rerender-card', updateScrollY)
-    return () => window.removeEventListener('rerender-card', updateScrollY)
-  }, [cardRef.current])
+  const { ref: cardRef, isIntersecting: isInRenderArea } = useIntersectionObserver({
+    root: scrollBody,
+    rootMargin: '640px 0px 1280px',
+  })
 
   // 가상 스크롤 placeholder의 height 계산(CLS 최적화)
   const defaultCardHeight = useDeepCompareMemo(() => {

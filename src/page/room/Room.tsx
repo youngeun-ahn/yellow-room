@@ -1,7 +1,7 @@
 import { useRoom, useSongList } from '@core/query'
 import { Add, Search } from '@mui/icons-material'
 import { Box, Fab, Skeleton, TextField } from '@mui/material'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import SongGroup from '@component/SongGroup'
 import RoomHeader from '@page/room/component/RoomHeader'
@@ -64,22 +64,7 @@ function Room () {
   )
 
   const cntSearched = songGroupEntries.flatMap(_ => _[1]).length
-  const scrollBodyRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!scrollBodyRef.current) return undefined
-
-    const onScroll = debounce(() => {
-      window.dispatchEvent(new Event('rerender-card'))
-    }, 50)
-
-    scrollBodyRef.current.addEventListener('scroll', onScroll)
-    return () => scrollBodyRef.current?.removeEventListener('scroll', onScroll)
-  }, [scrollBodyRef.current])
-
-  useEffect(() => {
-    window.dispatchEvent(new Event('rerender-card'))
-  }, [keyword])
+  const [scrollBody, setScrollBody] = useState<HTMLDivElement | null>(null)
 
   if (!roomId) {
     return <Navigate to="/" replace />
@@ -121,7 +106,7 @@ function Room () {
         {/* Song Groups */}
         {isSuccess && hasSong && (
           <Box
-            ref={scrollBodyRef}
+            ref={setScrollBody}
             className={classNames(
               'f-col-12 flex-1 overflow-auto mb-16 pb-2 -mr-8 pr-8',
               'scrollbar-thumb-yellow-400 hover:scrollbar-thumb-yellow-500',
@@ -132,6 +117,7 @@ function Room () {
                 key={groupName}
                 title={groupName}
                 songList={groupSongList}
+                scrollBody={scrollBody}
               />
             ))}
             {/* Bottom Gutter */}
