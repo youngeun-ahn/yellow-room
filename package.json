@@ -24,7 +24,7 @@
     "classnames": "^2.5.1",
     "firebase": "^13.5.1",
     "get-video-id": "^4.2.0",
-    "immer": "^11.2.14",
+    "immer": "^11.2.15",
     "lodash-es": "^4.18.1",
     "material-ui-popup-state": "^5.3.7",
     "nanoid": "^6.0.2",
