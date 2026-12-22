@@ -9,3 +9,13 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # 런타임이 Node 24라서 @types/node는 24.x에 머문다.
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
